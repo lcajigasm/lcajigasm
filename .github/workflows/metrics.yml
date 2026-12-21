@@ -24,3 +24,10 @@ jobs:
           plugin_languages_limit: 8
           plugin_isocalendar: yes
           plugin_isocalendar_duration: half-year
+          extras_css: |
+            svg, .field, code, span.code { color: #424a53 }
+            h1.field, h2.field, h3.field { color: #0550ae }
+            @media (prefers-color-scheme: dark) {
+              svg, .field, code, span.code { color: #c9d1d9 }
+              h1, h2, h3, h1.field, h2.field, h3.field { color: #79c0ff }
+            }
