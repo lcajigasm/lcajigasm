@@ -1,0 +1,75 @@
+name: Capture lux until its release includes profile.png
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '33 */6 * * *'
+permissions:
+  contents: read
+concurrency: lux-preview
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view -R lcajigasm/lux --json tagName,assets > release.json
+          tag=$(jq -r .tagName release.json)
+          if ! jq -e 'any(.assets[]; .name == "profile.png")' release.json && ! grep -Fxq "$tag" assets/lux-version.txt; then
+            echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          fi
+  capture:
+    needs: resolve
+    if: needs.resolve.outputs.tag != ''
+    runs-on: macos-15
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          repository: lcajigasm/lux
+          ref: refs/tags/${{ needs.resolve.outputs.tag }}
+          path: app
+          persist-credentials: false
+      - name: Render the released application
+        working-directory: app
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash scripts/screenshots.sh profile-output
+          cp profile-output/editor.png ../profile.png
+      - run: test -s profile.png && file profile.png | grep 'PNG image data'
+      - uses: actions/upload-artifact@v6
+        with:
+          name: screenshot
+          path: profile.png
+          if-no-files-found: error
+  publish:
+    needs: [resolve, capture]
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/download-artifact@v7
+        with:
+          name: screenshot
+      - name: Save the captured editor and its exact version
+        env:
+          TAG: ${{ needs.resolve.outputs.tag }}
+        run: |
+          mv profile.png assets/lux-preview.png
+          echo "$TAG" > assets/lux-version.txt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/lux-preview.png assets/lux-version.txt
+          git commit -m 'docs: update the live lux preview'
+          git pull --rebase origin main
+          git push origin HEAD:main
