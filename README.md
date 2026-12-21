@@ -15,57 +15,57 @@ Click a screenshot to see it full size, or open a project by name.
 <tr>
 <td width="50%" valign="top">
 <h3><a href="https://github.com/lcajigasm/lux">lux</a></h3>
-<a href="https://raw.githubusercontent.com/lcajigasm/lux/v1.10.0/site/assets/screenshots/split.png?v=v1.10.0-7baf10c53424"><img width="100%" src="https://raw.githubusercontent.com/lcajigasm/lux/v1.10.0/site/assets/screenshots/split.png?v=v1.10.0-7baf10c53424" alt="Split view with two Rust files"></a>
+<a href="https://raw.githubusercontent.com/lcajigasm/lcajigasm/main/assets/lux-preview.png?v=v1.10.0"><img width="100%" src="https://raw.githubusercontent.com/lcajigasm/lcajigasm/main/assets/lux-preview.png?v=v1.10.0" alt="Live lux editor with sample Rust code"></a>
 <p>A native editor built around the keyboard habits I picked up in Sublime Text.</p>
-<p><sub>Rust · <a href="https://github.com/lcajigasm/lux/releases/tag/v1.10.0">v1.10.0</a> · 2026-12-18 · <a href="https://github.com/lcajigasm/lux/actions/workflows/ci.yml">Tests</a> · <a href="https://github.com/lcajigasm/lux/actions/workflows/release-macos.yml">Build</a></sub></p>
+<p><sub>Rust · <a href="https://github.com/lcajigasm/lux/releases/tag/v1.10.0">v1.10.0</a> · 2026-12-18 · <a href="https://github.com/lcajigasm/lux/actions/workflows/ci.yml">Tests</a> · <a href="https://github.com/lcajigasm/lux/actions/workflows/release-macos.yml">Build</a> · <a href="https://github.com/lcajigasm/lcajigasm/actions/workflows/lux-preview.yml">Capture</a></sub></p>
 </td>
 <td width="50%" valign="top">
 <h3><a href="https://github.com/lcajigasm/ownCalendar">ownCalendar</a></h3>
-<a href="https://raw.githubusercontent.com/lcajigasm/ownCalendar/v0.3.2/docs/images/week.png?v=v0.3.2-e02ec7d684ca"><img width="100%" src="https://raw.githubusercontent.com/lcajigasm/ownCalendar/v0.3.2/docs/images/week.png?v=v0.3.2-e02ec7d684ca" alt="Weekly calendar"></a>
+<a href="https://raw.githubusercontent.com/lcajigasm/lcajigasm/main/assets/releases/ownCalendar.png?v=v0.3.2-478c51fa0694"><img width="100%" src="https://raw.githubusercontent.com/lcajigasm/lcajigasm/main/assets/releases/ownCalendar.png?v=v0.3.2-478c51fa0694" alt="Weekly calendar"></a>
 <p>Plan a week, manage tasks and share booking pages with CalDAV and local storage.</p>
-<p><sub>Swift · <a href="https://github.com/lcajigasm/ownCalendar/releases/tag/v0.3.2">v0.3.2</a> · 2026-12-17 · <a href="https://github.com/lcajigasm/ownCalendar/actions/workflows/mac.yml">Tests</a> · <a href="https://github.com/lcajigasm/ownCalendar/actions/workflows/preview.yml">Build</a></sub></p>
+<p><sub>Swift · <a href="https://github.com/lcajigasm/ownCalendar/releases/tag/v0.3.2">v0.3.2</a> · 2026-12-17 · <a href="https://github.com/lcajigasm/ownCalendar/actions/workflows/mac.yml">Tests</a> · <a href="https://github.com/lcajigasm/ownCalendar/actions/workflows/preview.yml">Build</a> · <a href="https://github.com/lcajigasm/ownCalendar/actions/workflows/profile.yml">Capture</a></sub></p>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 <h3><a href="https://github.com/lcajigasm/omega">omega</a></h3>
-<a href="https://raw.githubusercontent.com/lcajigasm/omega/v0.50.0/docs/assets/confirm.png?v=v0.50.0-7e01a4e6bb17"><img width="100%" src="https://raw.githubusercontent.com/lcajigasm/omega/v0.50.0/docs/assets/confirm.png?v=v0.50.0-7e01a4e6bb17" alt="Reviewing a proposed fix"></a>
+<a href="https://raw.githubusercontent.com/lcajigasm/lcajigasm/main/assets/releases/omega.png?v=v0.50.0-5f99558ab918"><img width="100%" src="https://raw.githubusercontent.com/lcajigasm/lcajigasm/main/assets/releases/omega.png?v=v0.50.0-5f99558ab918" alt="Reviewing a proposed fix"></a>
 <p>Update and clean up macOS, Linux and Windows. Diagnose and retry individual failures.</p>
-<p><sub>Go · <a href="https://github.com/lcajigasm/omega/releases/tag/v0.50.0">v0.50.0</a> · 2026-12-14 · <a href="https://github.com/lcajigasm/omega/actions/workflows/ci.yml">Tests</a> · <a href="https://github.com/lcajigasm/omega/actions/workflows/release.yml">Build</a></sub></p>
+<p><sub>Go · <a href="https://github.com/lcajigasm/omega/releases/tag/v0.50.0">v0.50.0</a> · 2026-12-14 · <a href="https://github.com/lcajigasm/omega/actions/workflows/ci.yml">Tests</a> · <a href="https://github.com/lcajigasm/omega/actions/workflows/release.yml">Build</a> · <a href="https://github.com/lcajigasm/omega/actions/workflows/profile.yml">Capture</a></sub></p>
 </td>
 <td width="50%" valign="top">
 <h3><a href="https://github.com/lcajigasm/ownterm">ownterm</a></h3>
-<a href="https://raw.githubusercontent.com/lcajigasm/ownterm/v0.13.5/docs/screenshots/ownterm-tui-models.png?v=v0.13.5-820a47f45b42"><img width="100%" src="https://raw.githubusercontent.com/lcajigasm/ownterm/v0.13.5/docs/screenshots/ownterm-tui-models.png?v=v0.13.5-820a47f45b42" alt="Local model selection in ownterm"></a>
+<a href="https://raw.githubusercontent.com/lcajigasm/lcajigasm/main/assets/releases/ownterm.png?v=v0.13.5-52b8ff838c56"><img width="100%" src="https://raw.githubusercontent.com/lcajigasm/lcajigasm/main/assets/releases/ownterm.png?v=v0.13.5-52b8ff838c56" alt="Local model selection in ownterm"></a>
 <p>Save terminal workflows and run an AI assistant locally with Ollama.</p>
-<p><sub>Rust · <a href="https://github.com/lcajigasm/ownterm/releases/tag/v0.13.5">v0.13.5</a> · 2026-12-11 · <a href="https://github.com/lcajigasm/ownterm/actions/workflows/ci.yml">Tests</a> · <a href="https://github.com/lcajigasm/ownterm/actions/workflows/release.yml">Build</a></sub></p>
+<p><sub>Rust · <a href="https://github.com/lcajigasm/ownterm/releases/tag/v0.13.5">v0.13.5</a> · 2026-12-11 · <a href="https://github.com/lcajigasm/ownterm/actions/workflows/ci.yml">Tests</a> · <a href="https://github.com/lcajigasm/ownterm/actions/workflows/release.yml">Build</a> · <a href="https://github.com/lcajigasm/ownterm/actions/workflows/profile.yml">Capture</a></sub></p>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 <h3><a href="https://mailbox-client.lcajigasm.dev/">Mailbox Client</a></h3>
-<a href="https://mailbox-client.lcajigasm.dev/images/screenshots/01-inbox.png?v=1.0-0d2d0a82d180"><img width="100%" src="https://mailbox-client.lcajigasm.dev/images/screenshots/01-inbox.png?v=1.0-0d2d0a82d180" alt="Mailbox Client inbox"></a>
+<a href="https://raw.githubusercontent.com/lcajigasm/lcajigasm/main/assets/releases/mailbox.png?v=1.0-2611a2d5cf57"><img width="100%" src="https://raw.githubusercontent.com/lcajigasm/lcajigasm/main/assets/releases/mailbox.png?v=1.0-2611a2d5cf57" alt="Mailbox Client inbox"></a>
 <p>My Gmail Importer project. Browse and search MBOX archives from Google Takeout locally.</p>
 <p><sub>Mac v1.0 · <a href="https://mailbox-client.lcajigasm.dev/">Downloads</a> · <a href="https://mailbox-client.lcajigasm.dev/privacy.html">Privacy</a></sub></p>
 </td>
 <td width="50%" valign="top">
 <h3><a href="https://github.com/lcajigasm/m3u-player">m3u-player</a></h3>
-<a href="https://raw.githubusercontent.com/lcajigasm/m3u-player/HEAD/assets/screenshot-landing.png?v=v0.5.1-f81679edf5d2"><img width="100%" src="https://raw.githubusercontent.com/lcajigasm/m3u-player/HEAD/assets/screenshot-landing.png?v=v0.5.1-f81679edf5d2" alt="M3U Player start screen"></a>
+<a href="https://raw.githubusercontent.com/lcajigasm/lcajigasm/main/assets/releases/m3u-player.png?v=v0.5.1-17dd0c5ab0d8"><img width="100%" src="https://raw.githubusercontent.com/lcajigasm/lcajigasm/main/assets/releases/m3u-player.png?v=v0.5.1-17dd0c5ab0d8" alt="M3U Player start screen"></a>
 <p>Open IPTV playlists and play HLS streams on the desktop.</p>
-<p><sub>Electron · <a href="https://github.com/lcajigasm/m3u-player/releases/tag/v0.5.1">v0.5.1</a> · 2025-08-24 · <a href="https://github.com/lcajigasm/m3u-player/actions/workflows/build-test.yml">Tests</a> · <a href="https://github.com/lcajigasm/m3u-player/actions/workflows/release-tagged.yml">Build</a></sub></p>
+<p><sub>Electron · <a href="https://github.com/lcajigasm/m3u-player/releases/tag/v0.5.1">v0.5.1</a> · 2025-08-24 · <a href="https://github.com/lcajigasm/m3u-player/actions/workflows/build-test.yml">Tests</a> · <a href="https://github.com/lcajigasm/m3u-player/actions/workflows/release-tagged.yml">Build</a> · <a href="https://github.com/lcajigasm/m3u-player/actions/workflows/profile.yml">Capture</a></sub></p>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 <h3><a href="https://github.com/lcajigasm/thunder-lightning">thunder-lightning</a></h3>
-<a href="https://raw.githubusercontent.com/lcajigasm/thunder-lightning/v1.5.1/docs/screenshots/dashboard.png?v=v1.5.1-f0d5075ade6c"><img width="100%" src="https://raw.githubusercontent.com/lcajigasm/thunder-lightning/v1.5.1/docs/screenshots/dashboard.png?v=v1.5.1-f0d5075ade6c" alt="Thunderbird dashboard"></a>
+<a href="https://raw.githubusercontent.com/lcajigasm/lcajigasm/main/assets/releases/thunder-lightning.png?v=v1.5.1-1e206bd00bf9"><img width="100%" src="https://raw.githubusercontent.com/lcajigasm/lcajigasm/main/assets/releases/thunder-lightning.png?v=v1.5.1-1e206bd00bf9" alt="Thunderbird dashboard"></a>
 <p>Snooze mail, schedule replies and follow up on unanswered messages.</p>
-<p><sub>Thunderbird · <a href="https://github.com/lcajigasm/thunder-lightning/releases/tag/v1.5.1">v1.5.1</a> · 2026-12-03 · <a href="https://github.com/lcajigasm/thunder-lightning/actions/workflows/ci.yml">Tests</a> · <a href="https://github.com/lcajigasm/thunder-lightning/actions/workflows/release.yml">Build</a></sub></p>
+<p><sub>Thunderbird · <a href="https://github.com/lcajigasm/thunder-lightning/releases/tag/v1.5.1">v1.5.1</a> · 2026-12-03 · <a href="https://github.com/lcajigasm/thunder-lightning/actions/workflows/ci.yml">Tests</a> · <a href="https://github.com/lcajigasm/thunder-lightning/actions/workflows/release.yml">Build</a> · <a href="https://github.com/lcajigasm/thunder-lightning/actions/workflows/profile.yml">Capture</a></sub></p>
 </td>
 <td width="50%" valign="top">
 <h3><a href="https://github.com/lcajigasm/thunder-theme">thunder-theme</a></h3>
-<a href="https://raw.githubusercontent.com/lcajigasm/thunder-theme/v0.7.1/docs/screenshots/en/1-conversation-light.png?v=v0.7.1-42101aecf76e"><img width="100%" src="https://raw.githubusercontent.com/lcajigasm/thunder-theme/v0.7.1/docs/screenshots/en/1-conversation-light.png?v=v0.7.1-42101aecf76e" alt="Conversation in light mode"></a>
+<a href="https://raw.githubusercontent.com/lcajigasm/lcajigasm/main/assets/releases/thunder-theme.png?v=v0.7.1-7b2948990595"><img width="100%" src="https://raw.githubusercontent.com/lcajigasm/lcajigasm/main/assets/releases/thunder-theme.png?v=v0.7.1-7b2948990595" alt="Conversation in light mode"></a>
 <p>Read a whole conversation in a single thread with a Mimestream-inspired layout.</p>
-<p><sub>Thunderbird · <a href="https://github.com/lcajigasm/thunder-theme/releases/tag/v0.7.1">v0.7.1</a> · 2026-12-03 · <a href="https://github.com/lcajigasm/thunder-theme/actions/workflows/build.yml">Build</a></sub></p>
+<p><sub>Thunderbird · <a href="https://github.com/lcajigasm/thunder-theme/releases/tag/v0.7.1">v0.7.1</a> · 2026-12-03 · <a href="https://github.com/lcajigasm/thunder-theme/actions/workflows/build.yml">Build</a> · <a href="https://github.com/lcajigasm/thunder-theme/actions/workflows/profile.yml">Capture</a></sub></p>
 </td>
 </tr>
 </table>
@@ -101,12 +101,12 @@ Click a screenshot to see it full size, or open a project by name.
 
 Date | Repository | Change
 --- | --- | ---
-2026-12-21 | [lux](https://github.com/lcajigasm/lux) | [feat: redesign Lux Pages around editor previews and installation (#214)](https://github.com/lcajigasm/lux/commit/fea3972a8f7485de6409cbf8bdfcaeb7544b15bd)
-2026-12-18 | [lux](https://github.com/lcajigasm/lux) | [chore: release 1.10.0 (#213)](https://github.com/lcajigasm/lux/commit/0ecb3ef0c13cfc28cefbdadb84224bb9b8dcc821)
-2026-12-17 | [homebrew-tap](https://github.com/lcajigasm/homebrew-tap) | [Update ownCalendar to 0.3.2](https://github.com/lcajigasm/homebrew-tap/commit/41ce8846a0ece8922b9d66b0524a2e836f3c41da)
-2026-12-17 | [ownCalendar](https://github.com/lcajigasm/ownCalendar) | [Exercise a registered account in the isolated disconnect check and align release build 8](https://github.com/lcajigasm/ownCalendar/commit/23f800e2cb85c4d840d81d43703b8b30fde52cef)
-2026-12-17 | [ownCalendar](https://github.com/lcajigasm/ownCalendar) | [Release 0.3.2 (7) with independent Google and Microsoft calendars and Keychain session renewal](https://github.com/lcajigasm/ownCalendar/commit/c6973a729d5415271be30bb3903cd4204e1267af)
-2026-12-17 | [ownCalendar](https://github.com/lcajigasm/ownCalendar) | [Align macOS, iOS and tvOS builds and validate OAuth archives and newer GitHub releases](https://github.com/lcajigasm/ownCalendar/commit/1088ef78411e1ff23c79b2124040caa90e712fdc)
+2026-12-21 | [ownCalendar](https://github.com/lcajigasm/ownCalendar) | [ci: render a fresh profile screenshot from the release](https://github.com/lcajigasm/ownCalendar/commit/bf18e5bd7e9dae7b1ab1b9871f01a5c80bedbdaf)
+2026-12-21 | [ownCalendar](https://github.com/lcajigasm/ownCalendar) | [ci: render a fresh profile screenshot from the release](https://github.com/lcajigasm/ownCalendar/commit/ac9d5f18aac494afffc60cfaeee5427307e3d398)
+2026-12-21 | [ownCalendar](https://github.com/lcajigasm/ownCalendar) | [ci: render a fresh profile screenshot from the release](https://github.com/lcajigasm/ownCalendar/commit/d476cce82568bb3f8d68d3e345eae2b20793c5d4)
+2026-12-21 | [ownCalendar](https://github.com/lcajigasm/ownCalendar) | [ci: render a fresh profile screenshot from the release](https://github.com/lcajigasm/ownCalendar/commit/31b82d4dfeb2ea23a1fbc2caf3ff3a273d5caa08)
+2026-12-21 | [ownCalendar](https://github.com/lcajigasm/ownCalendar) | [ci: render a fresh profile screenshot from the release](https://github.com/lcajigasm/ownCalendar/commit/22aaef70f5b977deed6a60a2bd62e78ea80bdda2)
+2026-12-21 | [omega](https://github.com/lcajigasm/omega) | [ci: render a fresh profile screenshot from the release](https://github.com/lcajigasm/omega/commit/e386ee876513b4b8757a1bd998ba368140154d5b)
 
 [More public commits](https://github.com/search?q=author%3Alcajigasm%20user%3Alcajigasm%20is%3Apublic%20-repo%3Alcajigasm/lcajigasm&type=commits&s=committer-date&o=desc)
 <!-- projects:end -->
@@ -132,4 +132,4 @@ Date | Repository | Change
 [![Project refresh](https://github.com/lcajigasm/lcajigasm/actions/workflows/refresh-projects.yml/badge.svg)](https://github.com/lcajigasm/lcajigasm/actions/workflows/refresh-projects.yml)
 [![GitHub Metrics](https://github.com/lcajigasm/lcajigasm/actions/workflows/metrics.yml/badge.svg)](https://github.com/lcajigasm/lcajigasm/actions/workflows/metrics.yml)
 
-Every hour, [a Python script](https://github.com/lcajigasm/lcajigasm/blob/main/scripts/refresh-projects.py) checks for new releases, public screenshots and commits I’ve authored in my public repositories. It skips merges and this profile repo, and only writes changes. A [daily workflow](https://github.com/lcajigasm/lcajigasm/blob/main/.github/workflows/metrics.yml) redraws the activity chart.
+Each release runs a capture job with sample data. Every hour, [a Python script](https://github.com/lcajigasm/lcajigasm/blob/main/scripts/refresh-projects.py) checks for new releases, public screenshots and commits I’ve authored in my public repositories. It skips merges and this profile repo, and only writes changes. A [daily workflow](https://github.com/lcajigasm/lcajigasm/blob/main/.github/workflows/metrics.yml) redraws the activity chart.

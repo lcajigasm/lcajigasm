@@ -18,8 +18,9 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
+      - run: python3 scripts/test_refresh.py
       - name: Refresh featured projects
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -28,12 +29,13 @@ jobs:
       - name: Commit when the block changed
         run: |
           set -euo pipefail
-          if git diff --quiet -- README.md; then
+          git add README.md assets/releases/
+          if git diff --cached --quiet; then
             echo "README unchanged; skipping commit"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md
           git commit -m "chore: refresh releases and recent commits"
+          git pull --rebase origin main
           git push origin HEAD:main

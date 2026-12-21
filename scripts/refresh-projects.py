@@ -11,6 +11,8 @@ OWNER = "lcajigasm"
 BASE = f"https://github.com/{OWNER}"
 README = Path(__file__).resolve().parents[1] / "README.md"
 START, END = "<!-- projects:start -->", "<!-- projects:end -->"
+
+
 def api(path):
     return json.loads(subprocess.check_output(["gh", "api", path]))
 
@@ -21,13 +23,13 @@ def escape(value):
 
 # Only public screenshots. Never use a private repository URL in the profile.
 PROJECTS = {
-    "lux": ("Rust", "A native editor built around the keyboard habits I picked up in Sublime Text.", "site/assets/screenshots/split.png", "Split view with two Rust files", "ci", "release-macos"),
-    "ownCalendar": ("Swift", "Plan a week, manage tasks and share booking pages with CalDAV and local storage.", "docs/images/week.png", "Weekly calendar", "mac", "preview"),
-    "omega": ("Go", "Update and clean up macOS, Linux and Windows. Diagnose and retry individual failures.", "docs/assets/confirm.png", "Reviewing a proposed fix", "ci", "release"),
-    "ownterm": ("Rust", "Save terminal workflows and run an AI assistant locally with Ollama.", "docs/screenshots/ownterm-tui-models.png", "Local model selection in ownterm", "ci", "release"),
-    "m3u-player": ("Electron", "Open IPTV playlists and play HLS streams on the desktop.", "assets/screenshot-landing.png", "M3U Player start screen", "build-test", "release-tagged"),
-    "thunder-lightning": ("Thunderbird", "Snooze mail, schedule replies and follow up on unanswered messages.", "docs/screenshots/dashboard.png", "Thunderbird dashboard", "ci", "release"),
-    "thunder-theme": ("Thunderbird", "Read a whole conversation in a single thread with a Mimestream-inspired layout.", "docs/screenshots/en/1-conversation-light.png", "Conversation in light mode", None, "build"),
+    "lux": ("Rust", "A native editor built around the keyboard habits I picked up in Sublime Text.", "Live lux editor with sample Rust code", "ci", "release-macos"),
+    "ownCalendar": ("Swift", "Plan a week, manage tasks and share booking pages with CalDAV and local storage.", "Weekly calendar", "mac", "preview"),
+    "omega": ("Go", "Update and clean up macOS, Linux and Windows. Diagnose and retry individual failures.", "Reviewing a proposed fix", "ci", "release"),
+    "ownterm": ("Rust", "Save terminal workflows and run an AI assistant locally with Ollama.", "Local model selection in ownterm", "ci", "release"),
+    "m3u-player": ("Electron", "Open IPTV playlists and play HLS streams on the desktop.", "M3U Player start screen", "build-test", "release-tagged"),
+    "thunder-lightning": ("Thunderbird", "Snooze mail, schedule replies and follow up on unanswered messages.", "Thunderbird dashboard", "ci", "release"),
+    "thunder-theme": ("Thunderbird", "Read a whole conversation in a single thread with a Mimestream-inspired layout.", "Conversation in light mode", None, "build"),
 }
 MAILBOX = "https://mailbox-client.lcajigasm.dev/"
 
@@ -37,18 +39,28 @@ def public_file(url):
                                     "--retry", "2", "--max-filesize", "12582912", url])
 
 
-def preview(url, version):
-    data = public_file(url)
-    if not (data.startswith(b"\x89PNG\r\n\x1a\n") or data[8:12] == b"WEBP"):
-        raise ValueError(f"Expected screenshot at {url}")
-    digest = hashlib.sha256(data).hexdigest()[:12]
-    return f"{url}?v={quote(version, safe='')}-{digest}"
+def preview(name, url, version, expected=None):
+    target = README.parent / "assets" / "releases" / f"{name}.png"
+    digest = hashlib.sha256(target.read_bytes()).hexdigest() if target.exists() else None
+    if not expected or expected != f"sha256:{digest}":
+        data = public_file(url)
+        if not data.startswith(b"\x89PNG\r\n\x1a\n") or not data.endswith(b"IEND\xaeB`\x82"):
+            raise ValueError(f"Expected a complete PNG at {url}")
+        digest = hashlib.sha256(data).hexdigest()
+        if expected and expected != f"sha256:{digest}":
+            raise ValueError(f"Release digest mismatch for {name}")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+    return (f"https://raw.githubusercontent.com/{OWNER}/{OWNER}/main/assets/releases/"
+            f"{name}.png?v={quote(version, safe='')}-{digest[:12]}")
 
 
 def card(title, dest, image, alt, summary, meta):
+    visual = (f'<a href="{image}"><img width="100%" src="{image}" alt="{alt}"></a>'
+              if image else "<em>Awaiting the release screenshot</em>")
     return ['<td width="50%" valign="top">',
             f'<h3><a href="{dest}">{title}</a></h3>',
-            f'<a href="{image}"><img width="100%" src="{image}" alt="{alt}"></a>',
+            visual,
             f'<p>{summary}</p>', f'<p><sub>{meta}</sub></p>', '</td>']
 
 
@@ -56,10 +68,10 @@ def mailbox():
     page = public_file(MAILBOX).decode()
     match = re.search(r'href="downloads/Mailbox-Client-([0-9.]+)\.dmg"', page)
     version = match[1] if match else ""
-    src = re.search(r'images/screenshots/[\w.-]+inbox[\w.-]*\.(?:webp|png)', page)
-    if not src:
-        raise ValueError("No Mailbox Client inbox screenshot on the public site")
-    image = preview(MAILBOX + src[0], version)
+    try:
+        image = preview("mailbox", MAILBOX + "images/profile.png", version)
+    except (subprocess.CalledProcessError, ValueError):
+        image = None
     label = f"Mac v{version} · " if version else ""
     return card("Mailbox Client", MAILBOX, image, "Mailbox Client inbox",
                 "My Gmail Importer project. Browse and search MBOX archives from Google Takeout locally.",
@@ -67,21 +79,25 @@ def mailbox():
 
 
 def project(name):
-    language, summary, path, alt, ci, build = PROJECTS[name]
+    language, summary, alt, ci, build = PROJECTS[name]
     repo = f"{BASE}/{name}"
     release = api(f"repos/{OWNER}/{name}/releases/latest")
     tag = release["tag_name"]
     ref = quote(tag, safe="")
-    raw = f"https://raw.githubusercontent.com/{OWNER}/{name}"
-    try:
-        image = preview(f"{raw}/{ref}/{path}", tag)
-    except (subprocess.CalledProcessError, ValueError):
-        # Some projects publish their marketing images after tagging.
-        image = preview(f"{raw}/HEAD/{path}", tag)
+    filename = "profile-week.png" if name == "ownCalendar" else "profile.png"
+    asset = next((a for a in release["assets"] if a["name"] == filename
+                  and a["state"] == "uploaded" and a["size"] > 0), None)
+    image = preview(name, asset["browser_download_url"], tag, asset.get("digest")) if asset else None
+    if name == "lux" and not image:
+        version = README.parent / "assets/lux-version.txt"
+        if version.exists() and version.read_text().strip() == tag:
+            image = f"https://raw.githubusercontent.com/{OWNER}/{OWNER}/main/assets/lux-preview.png?v={ref}"
     links = [language, f'<a href="{repo}/releases/tag/{ref}">{html.escape(tag)}</a>', release['published_at'][:10]]
-    for label, workflow in (("Tests", ci), ("Build", build)):
+    for label, workflow in (("Tests", ci), ("Build", build), ("Capture", "profile" if name != "lux" or asset else None)):
         if workflow:
             links.append(f'<a href="{repo}/actions/workflows/{workflow}.yml">{label}</a>')
+    if name == "lux" and not asset:
+        links.append(f'<a href="{BASE}/{OWNER}/actions/workflows/lux-preview.yml">Capture</a>')
     return card(name, repo, image, alt, summary, " · ".join(links))
 
 
