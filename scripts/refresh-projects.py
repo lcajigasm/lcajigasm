@@ -88,16 +88,10 @@ def project(name):
     asset = next((a for a in release["assets"] if a["name"] == filename
                   and a["state"] == "uploaded" and a["size"] > 0), None)
     image = preview(name, asset["browser_download_url"], tag, asset.get("digest")) if asset else None
-    if name == "lux" and not image:
-        version = README.parent / "assets/lux-version.txt"
-        if version.exists() and version.read_text().strip() == tag:
-            image = f"https://raw.githubusercontent.com/{OWNER}/{OWNER}/main/assets/lux-preview.png?v={ref}"
     links = [language, f'<a href="{repo}/releases/tag/{ref}">{html.escape(tag)}</a>', release['published_at'][:10]]
-    for label, workflow in (("Tests", ci), ("Build", build), ("Capture", "profile" if name != "lux" or asset else None)):
+    for label, workflow in (("Tests", ci), ("Build", build), ("Capture", "profile")):
         if workflow:
             links.append(f'<a href="{repo}/actions/workflows/{workflow}.yml">{label}</a>')
-    if name == "lux" and not asset:
-        links.append(f'<a href="{BASE}/{OWNER}/actions/workflows/lux-preview.yml">Capture</a>')
     return card(name, repo, image, alt, summary, " · ".join(links))
 
 

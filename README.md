@@ -15,9 +15,9 @@ Click a screenshot to see it full size, or open a project by name.
 <tr>
 <td width="50%" valign="top">
 <h3><a href="https://github.com/lcajigasm/lux">lux</a></h3>
-<a href="https://raw.githubusercontent.com/lcajigasm/lcajigasm/main/assets/lux-preview.png?v=v1.10.0"><img width="100%" src="https://raw.githubusercontent.com/lcajigasm/lcajigasm/main/assets/lux-preview.png?v=v1.10.0" alt="Live lux editor with sample Rust code"></a>
+<a href="https://raw.githubusercontent.com/lcajigasm/lcajigasm/main/assets/releases/lux.png?v=v1.10.0-fff32b9b3fa4"><img width="100%" src="https://raw.githubusercontent.com/lcajigasm/lcajigasm/main/assets/releases/lux.png?v=v1.10.0-fff32b9b3fa4" alt="Live lux editor with sample Rust code"></a>
 <p>A native editor built around the keyboard habits I picked up in Sublime Text.</p>
-<p><sub>Rust · <a href="https://github.com/lcajigasm/lux/releases/tag/v1.10.0">v1.10.0</a> · 2026-12-18 · <a href="https://github.com/lcajigasm/lux/actions/workflows/ci.yml">Tests</a> · <a href="https://github.com/lcajigasm/lux/actions/workflows/release-macos.yml">Build</a> · <a href="https://github.com/lcajigasm/lcajigasm/actions/workflows/lux-preview.yml">Capture</a></sub></p>
+<p><sub>Rust · <a href="https://github.com/lcajigasm/lux/releases/tag/v1.10.0">v1.10.0</a> · 2026-12-18 · <a href="https://github.com/lcajigasm/lux/actions/workflows/ci.yml">Tests</a> · <a href="https://github.com/lcajigasm/lux/actions/workflows/release-macos.yml">Build</a> · <a href="https://github.com/lcajigasm/lux/actions/workflows/profile.yml">Capture</a></sub></p>
 </td>
 <td width="50%" valign="top">
 <h3><a href="https://github.com/lcajigasm/ownCalendar">ownCalendar</a></h3>
@@ -101,12 +101,12 @@ Click a screenshot to see it full size, or open a project by name.
 
 Date | Repository | Change
 --- | --- | ---
+2026-12-21 | [lux](https://github.com/lcajigasm/lux) | [ci: capture the live editor for each published release (#215)](https://github.com/lcajigasm/lux/commit/5e95bec60930a9e691baa5a1e64cc03888eee32d)
 2026-12-21 | [ownCalendar](https://github.com/lcajigasm/ownCalendar) | [fix: capture the composited calendar window and reject empty sidebars](https://github.com/lcajigasm/ownCalendar/commit/ebbec2cbe4f37909654e31c69c883649eeb8100c)
 2026-12-21 | [ownCalendar](https://github.com/lcajigasm/ownCalendar) | [ci: render a fresh profile screenshot from the release](https://github.com/lcajigasm/ownCalendar/commit/bf18e5bd7e9dae7b1ab1b9871f01a5c80bedbdaf)
 2026-12-21 | [ownCalendar](https://github.com/lcajigasm/ownCalendar) | [ci: render a fresh profile screenshot from the release](https://github.com/lcajigasm/ownCalendar/commit/ac9d5f18aac494afffc60cfaeee5427307e3d398)
 2026-12-21 | [ownCalendar](https://github.com/lcajigasm/ownCalendar) | [ci: render a fresh profile screenshot from the release](https://github.com/lcajigasm/ownCalendar/commit/d476cce82568bb3f8d68d3e345eae2b20793c5d4)
 2026-12-21 | [ownCalendar](https://github.com/lcajigasm/ownCalendar) | [ci: render a fresh profile screenshot from the release](https://github.com/lcajigasm/ownCalendar/commit/31b82d4dfeb2ea23a1fbc2caf3ff3a273d5caa08)
-2026-12-21 | [ownCalendar](https://github.com/lcajigasm/ownCalendar) | [ci: render a fresh profile screenshot from the release](https://github.com/lcajigasm/ownCalendar/commit/22aaef70f5b977deed6a60a2bd62e78ea80bdda2)
 
 [More public commits](https://github.com/search?q=author%3Alcajigasm%20user%3Alcajigasm%20is%3Apublic%20-repo%3Alcajigasm/lcajigasm&type=commits&s=committer-date&o=desc)
 <!-- projects:end -->
