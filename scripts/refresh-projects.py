@@ -218,6 +218,9 @@ def main() -> int:
     if not README.is_file():
         raise SystemExit(f"README not found: {README}")
     original = README.read_text(encoding="utf-8")
+    if START not in original and END not in original:
+        print("No generated projects section in README, skipping refresh")
+        return 0
     releases = [(project, latest_release(project["repo"])) for project in PROJECTS]
     updated = replace_block(original, render_block(releases))
     if updated == original:
