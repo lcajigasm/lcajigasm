@@ -21,7 +21,7 @@ Click a screenshot to see it full size, or open a project by name.
 </td>
 <td width="50%" valign="top">
 <h3><a href="https://github.com/lcajigasm/ownCalendar">ownCalendar</a></h3>
-<a href="https://raw.githubusercontent.com/lcajigasm/lcajigasm/main/assets/releases/ownCalendar.png?v=v0.3.2-478c51fa0694"><img width="100%" src="https://raw.githubusercontent.com/lcajigasm/lcajigasm/main/assets/releases/ownCalendar.png?v=v0.3.2-478c51fa0694" alt="Weekly calendar"></a>
+<a href="https://raw.githubusercontent.com/lcajigasm/lcajigasm/main/assets/releases/ownCalendar.png?v=v0.3.2-6fb53e0aab4b"><img width="100%" src="https://raw.githubusercontent.com/lcajigasm/lcajigasm/main/assets/releases/ownCalendar.png?v=v0.3.2-6fb53e0aab4b" alt="Weekly calendar"></a>
 <p>Plan a week, manage tasks and share booking pages with CalDAV and local storage.</p>
 <p><sub>Swift · <a href="https://github.com/lcajigasm/ownCalendar/releases/tag/v0.3.2">v0.3.2</a> · 2026-12-17 · <a href="https://github.com/lcajigasm/ownCalendar/actions/workflows/mac.yml">Tests</a> · <a href="https://github.com/lcajigasm/ownCalendar/actions/workflows/preview.yml">Build</a> · <a href="https://github.com/lcajigasm/ownCalendar/actions/workflows/profile.yml">Capture</a></sub></p>
 </td>
@@ -101,12 +101,12 @@ Click a screenshot to see it full size, or open a project by name.
 
 Date | Repository | Change
 --- | --- | ---
+2026-12-21 | [ownCalendar](https://github.com/lcajigasm/ownCalendar) | [fix: capture the composited calendar window and reject empty sidebars](https://github.com/lcajigasm/ownCalendar/commit/ebbec2cbe4f37909654e31c69c883649eeb8100c)
 2026-12-21 | [ownCalendar](https://github.com/lcajigasm/ownCalendar) | [ci: render a fresh profile screenshot from the release](https://github.com/lcajigasm/ownCalendar/commit/bf18e5bd7e9dae7b1ab1b9871f01a5c80bedbdaf)
 2026-12-21 | [ownCalendar](https://github.com/lcajigasm/ownCalendar) | [ci: render a fresh profile screenshot from the release](https://github.com/lcajigasm/ownCalendar/commit/ac9d5f18aac494afffc60cfaeee5427307e3d398)
 2026-12-21 | [ownCalendar](https://github.com/lcajigasm/ownCalendar) | [ci: render a fresh profile screenshot from the release](https://github.com/lcajigasm/ownCalendar/commit/d476cce82568bb3f8d68d3e345eae2b20793c5d4)
 2026-12-21 | [ownCalendar](https://github.com/lcajigasm/ownCalendar) | [ci: render a fresh profile screenshot from the release](https://github.com/lcajigasm/ownCalendar/commit/31b82d4dfeb2ea23a1fbc2caf3ff3a273d5caa08)
 2026-12-21 | [ownCalendar](https://github.com/lcajigasm/ownCalendar) | [ci: render a fresh profile screenshot from the release](https://github.com/lcajigasm/ownCalendar/commit/22aaef70f5b977deed6a60a2bd62e78ea80bdda2)
-2026-12-21 | [omega](https://github.com/lcajigasm/omega) | [ci: render a fresh profile screenshot from the release](https://github.com/lcajigasm/omega/commit/e386ee876513b4b8757a1bd998ba368140154d5b)
 
 [More public commits](https://github.com/search?q=author%3Alcajigasm%20user%3Alcajigasm%20is%3Apublic%20-repo%3Alcajigasm/lcajigasm&type=commits&s=committer-date&o=desc)
 <!-- projects:end -->
