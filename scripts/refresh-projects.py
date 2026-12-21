@@ -1,4 +1,5 @@
 """Generate the public portfolio with GitHub CLI. Run from any directory."""
+import hashlib
 import html
 import json
 import re
@@ -10,14 +11,6 @@ OWNER = "lcajigasm"
 BASE = f"https://github.com/{OWNER}"
 README = Path(__file__).resolve().parents[1] / "README.md"
 START, END = "<!-- projects:start -->", "<!-- projects:end -->"
-PROJECTS = {
-    "lux": ("Rust", "Native code editor with split views and Sublime Text shortcuts.", "ci", "release-macos"),
-    "omega": ("Go", "Update and clean up macOS, Linux and Windows. Diagnose and retry individual failures.", "ci", "release"),
-    "ownCalendar": ("Swift", "Calendars, tasks and booking pages with local SQLite storage and CalDAV sync.", "mac", "preview"),
-    "ownterm": ("Rust", "Terminal with saved workflows and an AI assistant that can run locally via Ollama.", "ci", "release"),
-}
-
-
 def api(path):
     return json.loads(subprocess.check_output(["gh", "api", path]))
 
@@ -26,18 +19,78 @@ def escape(value):
     return re.sub(r"([\\*_`~\[\]])", r"\\\1", html.escape(value)).replace("|", "&#124;")
 
 
+# Only public screenshots. Never use a private repository URL in the profile.
+PROJECTS = {
+    "lux": ("Rust", "A native editor built around the keyboard habits I picked up in Sublime Text.", "site/assets/screenshots/split.png", "Split view with two Rust files", "ci", "release-macos"),
+    "ownCalendar": ("Swift", "Plan a week, manage tasks and share booking pages with CalDAV and local storage.", "docs/images/week.png", "Weekly calendar", "mac", "preview"),
+    "omega": ("Go", "Update and clean up macOS, Linux and Windows. Diagnose and retry individual failures.", "docs/assets/confirm.png", "Reviewing a proposed fix", "ci", "release"),
+    "ownterm": ("Rust", "Save terminal workflows and run an AI assistant locally with Ollama.", "docs/screenshots/ownterm-tui-models.png", "Local model selection in ownterm", "ci", "release"),
+    "m3u-player": ("Electron", "Open IPTV playlists and play HLS streams on the desktop.", "assets/screenshot-landing.png", "M3U Player start screen", "build-test", "release-tagged"),
+    "thunder-lightning": ("Thunderbird", "Snooze mail, schedule replies and follow up on unanswered messages.", "docs/screenshots/dashboard.png", "Thunderbird dashboard", "ci", "release"),
+    "thunder-theme": ("Thunderbird", "Read a whole conversation in a single thread with a Mimestream-inspired layout.", "docs/screenshots/en/1-conversation-light.png", "Conversation in light mode", None, "build"),
+}
+MAILBOX = "https://mailbox-client.lcajigasm.dev/"
+
+
+def public_file(url):
+    return subprocess.check_output(["curl", "-fsSL", "--proto", "=https", "--max-time", "25",
+                                    "--retry", "2", "--max-filesize", "12582912", url])
+
+
+def preview(url, version):
+    data = public_file(url)
+    if not (data.startswith(b"\x89PNG\r\n\x1a\n") or data[8:12] == b"WEBP"):
+        raise ValueError(f"Expected screenshot at {url}")
+    digest = hashlib.sha256(data).hexdigest()[:12]
+    return f"{url}?v={quote(version, safe='')}-{digest}"
+
+
+def card(title, dest, image, alt, summary, meta):
+    return ['<td width="50%" valign="top">',
+            f'<h3><a href="{dest}">{title}</a></h3>',
+            f'<a href="{image}"><img width="100%" src="{image}" alt="{alt}"></a>',
+            f'<p>{summary}</p>', f'<p><sub>{meta}</sub></p>', '</td>']
+
+
+def mailbox():
+    page = public_file(MAILBOX).decode()
+    match = re.search(r'href="downloads/Mailbox-Client-([0-9.]+)\.dmg"', page)
+    version = match[1] if match else ""
+    src = re.search(r'images/screenshots/[\w.-]+inbox[\w.-]*\.(?:webp|png)', page)
+    if not src:
+        raise ValueError("No Mailbox Client inbox screenshot on the public site")
+    image = preview(MAILBOX + src[0], version)
+    label = f"Mac v{version} · " if version else ""
+    return card("Mailbox Client", MAILBOX, image, "Mailbox Client inbox",
+                "My Gmail Importer project. Browse and search MBOX archives from Google Takeout locally.",
+                f'{label}<a href="{MAILBOX}">Downloads</a> · <a href="{MAILBOX}privacy.html">Privacy</a>')
+
+
+def project(name):
+    language, summary, path, alt, ci, build = PROJECTS[name]
+    repo = f"{BASE}/{name}"
+    release = api(f"repos/{OWNER}/{name}/releases/latest")
+    tag = release["tag_name"]
+    ref = quote(tag, safe="")
+    raw = f"https://raw.githubusercontent.com/{OWNER}/{name}"
+    try:
+        image = preview(f"{raw}/{ref}/{path}", tag)
+    except (subprocess.CalledProcessError, ValueError):
+        # Some projects publish their marketing images after tagging.
+        image = preview(f"{raw}/HEAD/{path}", tag)
+    links = [language, f'<a href="{repo}/releases/tag/{ref}">{html.escape(tag)}</a>', release['published_at'][:10]]
+    for label, workflow in (("Tests", ci), ("Build", build)):
+        if workflow:
+            links.append(f'<a href="{repo}/actions/workflows/{workflow}.yml">{label}</a>')
+    return card(name, repo, image, alt, summary, " · ".join(links))
+
+
 def portfolio():
-    lines = ["## Selected projects", "",
-             "Project | What it does | Latest release | Actions",
-             "--- | --- | --- | ---"]
-    for name, (language, summary, ci, release) in PROJECTS.items():
-        repo = f"{BASE}/{name}"
-        workflows = f"{repo}/actions/workflows"
-        data = api(f"repos/{OWNER}/{name}/releases/latest")
-        tag = data["tag_name"]
-        link = f"[{escape(tag)}]({repo}/releases/tag/{quote(tag, safe='')})"
-        lines.append(f"[**{name}**]({repo})<br>{language} | {summary} | {link}<br>{data['published_at'][:10]} | "
-                     f"[Tests]({workflows}/{ci}.yml) · [Build]({workflows}/{release}.yml)")
+    lines = ["## 📷 Apps & tools", "", "Click a screenshot to see it full size, or open a project by name.", "", "<table>"]
+    for left, right in (("lux", "ownCalendar"), ("omega", "ownterm"),
+                        (None, "m3u-player"), ("thunder-lightning", "thunder-theme")):
+        lines.extend(["<tr>", *(project(left) if left else mailbox()), *project(right), "</tr>"])
+    lines.append("</table>")
     return lines
 
 
@@ -61,15 +114,35 @@ def activity():
             break
     if not rows:
         raise RuntimeError("No public commits returned, keeping the previous snapshot")
-    return ["## Recent commits", "", "Date | Repository | Change", "--- | --- | ---", *rows, "",
+    return ["## 🛠️ Recent commits", "", "Date | Repository | Change", "--- | --- | ---", *rows, "",
             f"[More public commits](https://github.com/search?q={quote(query)}&type=commits&s=committer-date&o=desc)"]
+
+
+def directory():
+    groups = {}
+    page = 1
+    while True:
+        repos = api(f"users/{OWNER}/repos?per_page=100&page={page}&sort=full_name")
+        for repo in repos:
+            name = repo["name"]
+            if repo["private"] or repo["fork"] or name in (OWNER, "test"):
+                continue
+            groups.setdefault(repo["language"] or "Other", []).append(f"[{escape(name)}]({BASE}/{name})")
+        if len(repos) < 100:
+            break
+        page += 1
+    count = sum(map(len, groups.values()))
+    lines = ["<details>", f"<summary>Browse {count} public projects by language</summary>", ""]
+    for language, links in sorted(groups.items()):
+        lines.extend([f"**{language}** · " + " · ".join(links), ""])
+    return [*lines, "</details>"]
 
 
 def main():
     original = README.read_text()
     if original.count(START) != 1 or original.count(END) != 1 or original.index(START) >= original.index(END):
         raise ValueError("Invalid portfolio boundaries")
-    block = "\n".join([START, *portfolio(), "", *activity(), END])
+    block = "\n".join([START, *portfolio(), "", *directory(), "", *activity(), END])
     updated = original.split(START)[0] + block + original.split(END)[1]
     if updated != original:
         README.write_text(updated)
