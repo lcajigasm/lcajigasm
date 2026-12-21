@@ -127,6 +127,7 @@ def activity():
     rows = []
     for (date, title), commits in list(changes.items())[:6]:
         links = " · ".join(f"[{escape(repo)}]({url})" for repo, url in commits.items())
+        date = date.replace("-", "‑")
         rows.append(f"- {escape(title)}<br>\n  {links} · {date}")
     if not rows:
         raise RuntimeError("No public commits returned, keeping the previous snapshot")

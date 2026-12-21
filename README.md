@@ -143,17 +143,17 @@ Thunderbird · <a href="https://github.com/lcajigasm/thunder-theme/releases/tag/
 ## 🛠️ Recent commits
 
 - ci: capture the live editor for each published release (#215)<br>
-  [lux](https://github.com/lcajigasm/lux/commit/5e95bec60930a9e691baa5a1e64cc03888eee32d) · 2026-12-21
+  [lux](https://github.com/lcajigasm/lux/commit/5e95bec60930a9e691baa5a1e64cc03888eee32d) · 2026‑12‑21
 - fix: capture the composited calendar window and reject empty sidebars<br>
-  [ownCalendar](https://github.com/lcajigasm/ownCalendar/commit/ebbec2cbe4f37909654e31c69c883649eeb8100c) · 2026-12-21
+  [ownCalendar](https://github.com/lcajigasm/ownCalendar/commit/ebbec2cbe4f37909654e31c69c883649eeb8100c) · 2026‑12‑21
 - ci: render a fresh profile screenshot from the release<br>
-  [ownCalendar](https://github.com/lcajigasm/ownCalendar/commit/bf18e5bd7e9dae7b1ab1b9871f01a5c80bedbdaf) · [omega](https://github.com/lcajigasm/omega/commit/e386ee876513b4b8757a1bd998ba368140154d5b) · [thunder-theme](https://github.com/lcajigasm/thunder-theme/commit/1642ff179814779d5c7f3721a05aad165451b09c) · [m3u-player](https://github.com/lcajigasm/m3u-player/commit/71f64f79758510c196c7a49873fe7c6ac0c60743) · [thunder-lightning](https://github.com/lcajigasm/thunder-lightning/commit/d24f2c5472f3083a62719dd517f9c55cf9e79dcb) · 2026-12-21
+  [ownCalendar](https://github.com/lcajigasm/ownCalendar/commit/bf18e5bd7e9dae7b1ab1b9871f01a5c80bedbdaf) · [omega](https://github.com/lcajigasm/omega/commit/e386ee876513b4b8757a1bd998ba368140154d5b) · [thunder-theme](https://github.com/lcajigasm/thunder-theme/commit/1642ff179814779d5c7f3721a05aad165451b09c) · [m3u-player](https://github.com/lcajigasm/m3u-player/commit/71f64f79758510c196c7a49873fe7c6ac0c60743) · [thunder-lightning](https://github.com/lcajigasm/thunder-lightning/commit/d24f2c5472f3083a62719dd517f9c55cf9e79dcb) · 2026‑12‑21
 - feat: redesign Lux Pages around editor previews and installation (#214)<br>
-  [lux](https://github.com/lcajigasm/lux/commit/fea3972a8f7485de6409cbf8bdfcaeb7544b15bd) · 2026-12-21
+  [lux](https://github.com/lcajigasm/lux/commit/fea3972a8f7485de6409cbf8bdfcaeb7544b15bd) · 2026‑12‑21
 - chore: release 1.10.0 (#213)<br>
-  [lux](https://github.com/lcajigasm/lux/commit/0ecb3ef0c13cfc28cefbdadb84224bb9b8dcc821) · 2026-12-18
+  [lux](https://github.com/lcajigasm/lux/commit/0ecb3ef0c13cfc28cefbdadb84224bb9b8dcc821) · 2026‑12‑18
 - Update ownCalendar to 0.3.2<br>
-  [homebrew-tap](https://github.com/lcajigasm/homebrew-tap/commit/41ce8846a0ece8922b9d66b0524a2e836f3c41da) · 2026-12-17
+  [homebrew-tap](https://github.com/lcajigasm/homebrew-tap/commit/41ce8846a0ece8922b9d66b0524a2e836f3c41da) · 2026‑12‑17
 
 [More public commits](https://github.com/search?q=author%3Alcajigasm%20user%3Alcajigasm%20is%3Apublic%20-repo%3Alcajigasm/lcajigasm&type=commits&s=committer-date&o=desc)
 <!-- projects:end -->
@@ -172,7 +172,7 @@ Thunderbird · <a href="https://github.com/lcajigasm/thunder-theme/releases/tag/
 
 ## 📊 GitHub activity
 
-<p align="center"><img src="https://raw.githubusercontent.com/lcajigasm/lcajigasm/main/metrics.svg" width="480" alt="Contribution history, repository activity and languages"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/lcajigasm/lcajigasm/main/metrics.svg?theme=2" width="480" alt="Contribution history, repository activity and languages"></p>
 
 ### ⚙️ Profile updates
 
