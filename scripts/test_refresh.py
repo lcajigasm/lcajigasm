@@ -44,8 +44,27 @@ class ReleaseTests(unittest.TestCase):
         ])
         render = Mock(return_value="image")
         with patch.dict(project.__globals__, api=lambda _: release, preview=render):
-            self.assertIn('src="image"', "".join(project("omega")))
+            card = "".join(project("omega"))
+            self.assertIn('src="image"', card)
+            self.assertIn('clear="both"', card)
+            self.assertNotIn("<td", card)
             render.assert_called_once_with("omega", "published", "v2", None)
+
+
+    def test_same_change_links_each_project_once(self):
+        def commit(repo, sha):
+            return dict(repository=dict(name=repo, private=False, owner=dict(login="lcajigasm")),
+                        author=dict(login="lcajigasm"), parents=[{}], sha=sha,
+                        commit=dict(message="Update release", committer=dict(date="2026-12-21")))
+
+        activity = module["activity"]
+        result = dict(items=[commit("lux", "new"), commit("lux", "old"), commit("omega", "other")])
+        with patch.dict(activity.__globals__, api=lambda _: result):
+            text = "\n".join(activity())
+            self.assertEqual(text.count("Update release"), 1)
+            self.assertIn("lux/commit/new", text)
+            self.assertIn("omega/commit/other", text)
+            self.assertNotIn("/commit/old", text)
 
 
 if __name__ == "__main__":
