@@ -142,18 +142,18 @@ Thunderbird · <a href="https://github.com/lcajigasm/thunder-theme/releases/tag/
 
 ## 🛠️ Recent commits
 
+- Fix search dialog alignment and responsive layouts across the documentation site<br>
+  [ownCalendar](https://github.com/lcajigasm/ownCalendar/commit/2e7e86fc470cab69ddc2ccd4999d5c347a8c8fdf) · 2026‑12‑22
+- Add localized SEO metadata, sitemap and machine-readable documentation for AI agents<br>
+  [ownCalendar](https://github.com/lcajigasm/ownCalendar/commit/ae30c4f0f360cb688d126f79160e3dd4fdeb6d23) · 2026‑12‑22
+- Redesign localized homepages with interactive device previews and screenshot galleries<br>
+  [ownCalendar](https://github.com/lcajigasm/ownCalendar/commit/1e2d2ad82d5ad65dcefc37e8462107f6ecad2d07) · 2026‑12‑22
+- Add localized App Store badges and platform downloads to the website and README<br>
+  [ownCalendar](https://github.com/lcajigasm/ownCalendar/commit/205a79b80f29230d290e47ac38775550218694a1) · 2026‑12‑22
+- Link to ownCalendar on the App Store from README and localized homepages<br>
+  [ownCalendar](https://github.com/lcajigasm/ownCalendar/commit/2dde24666f3ba9f28f73182bf5a5811c4ffec7d3) · 2026‑12‑22
 - Wait for submenu state instead of matching its preview in the PTY test<br>
   [omega](https://github.com/lcajigasm/omega/commit/01db2c2d2410894409537dba54697b7f489a655c) · 2026‑12‑22
-- Update Omega CLI and macOS app to 0.52.0<br>
-  [homebrew-tap](https://github.com/lcajigasm/homebrew-tap/commit/4e8c14a81691a39dd6f0577f9b02a66ae62819ce) · 2026‑12‑22
-- Redesign Omega terminal screens, command discovery, reports and interactive help<br>
-  [omega](https://github.com/lcajigasm/omega/commit/d1246f47cfeac56cd7a3bcff88b622ee2a8c8e5f) · 2026‑12‑22
-- Update Omega CLI and macOS app to 0.51.0<br>
-  [homebrew-tap](https://github.com/lcajigasm/homebrew-tap/commit/b066435f836779cf428e7f35e764b64ced9dbd43) · 2026‑12‑22
-- Verify that unattended Windows runs cannot empty the Recycle Bin<br>
-  [omega](https://github.com/lcajigasm/omega/commit/0a3a2fd7a117896d88e57b7a58be5e6e69ba600f) · 2026‑12‑22
-- Synchronize command recording in the parallel agent transcript test<br>
-  [omega](https://github.com/lcajigasm/omega/commit/53752c68f53ef356e8ed8c4baae15c52906c82dc) · 2026‑12‑22
 
 [More public commits](https://github.com/search?q=author%3Alcajigasm%20user%3Alcajigasm%20is%3Apublic%20-repo%3Alcajigasm/lcajigasm&type=commits&s=committer-date&o=desc)
 <!-- projects:end -->
