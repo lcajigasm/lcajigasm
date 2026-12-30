@@ -37,13 +37,13 @@ Swift · <a href="https://github.com/lcajigasm/ownCalendar/releases/tag/v0.3.2">
 
 ---
 
-<a href="https://raw.githubusercontent.com/lcajigasm/lcajigasm/main/assets/releases/omega.png?v=v0.52.0-e69c9cd0367f"><img align="right" width="400" src="https://raw.githubusercontent.com/lcajigasm/lcajigasm/main/assets/releases/omega.png?v=v0.52.0-e69c9cd0367f" alt="Reviewing a proposed fix"></a><img src="https://raw.githubusercontent.com/lcajigasm/lcajigasm/main/assets/column.svg" width="240" height="1" alt="">
+<a href="https://raw.githubusercontent.com/lcajigasm/lcajigasm/main/assets/releases/omega.png?v=v0.54.0-9351c7e6e1aa"><img align="right" width="400" src="https://raw.githubusercontent.com/lcajigasm/lcajigasm/main/assets/releases/omega.png?v=v0.54.0-9351c7e6e1aa" alt="Reviewing a proposed fix"></a><img src="https://raw.githubusercontent.com/lcajigasm/lcajigasm/main/assets/column.svg" width="240" height="1" alt="">
 
 ### [omega](https://github.com/lcajigasm/omega)
 
 Update and clean up macOS, Linux and Windows. Diagnose and retry individual failures.
 
-Go · <a href="https://github.com/lcajigasm/omega/releases/tag/v0.52.0">v0.52.0</a> · 2026-12-22<br>
+Go · <a href="https://github.com/lcajigasm/omega/releases/tag/v0.54.0">v0.54.0</a> · 2026-12-30<br>
 <a href="https://github.com/lcajigasm/omega/actions/workflows/ci.yml">Tests</a> · <a href="https://github.com/lcajigasm/omega/actions/workflows/release.yml">Build</a> · <a href="https://github.com/lcajigasm/omega/actions/workflows/profile.yml">Capture</a>
 
 <br clear="both">
@@ -142,6 +142,10 @@ Thunderbird · <a href="https://github.com/lcajigasm/thunder-theme/releases/tag/
 
 ## 🛠️ Recent commits
 
+- Route diagnostics by cost, share reviewer keys, request OpenRouter ZDR and refresh desktop icons<br>
+  [omega](https://github.com/lcajigasm/omega/commit/ed7f182db82cf691d021acf56b5d5fdbcb42a99a) · 2026‑12‑30
+- Compare model recommendations, parallelize checks and verify reviewed updates across CLI and desktop<br>
+  [omega](https://github.com/lcajigasm/omega/commit/cf1ca369341366fed61b9ada05eb5e409e1db9ad) · 2026‑12‑30
 - Fix search dialog alignment and responsive layouts across the documentation site<br>
   [ownCalendar](https://github.com/lcajigasm/ownCalendar/commit/2e7e86fc470cab69ddc2ccd4999d5c347a8c8fdf) · 2026‑12‑22
 - Add localized SEO metadata, sitemap and machine-readable documentation for AI agents<br>
@@ -150,10 +154,6 @@ Thunderbird · <a href="https://github.com/lcajigasm/thunder-theme/releases/tag/
   [ownCalendar](https://github.com/lcajigasm/ownCalendar/commit/1e2d2ad82d5ad65dcefc37e8462107f6ecad2d07) · 2026‑12‑22
 - Add localized App Store badges and platform downloads to the website and README<br>
   [ownCalendar](https://github.com/lcajigasm/ownCalendar/commit/205a79b80f29230d290e47ac38775550218694a1) · 2026‑12‑22
-- Link to ownCalendar on the App Store from README and localized homepages<br>
-  [ownCalendar](https://github.com/lcajigasm/ownCalendar/commit/2dde24666f3ba9f28f73182bf5a5811c4ffec7d3) · 2026‑12‑22
-- Wait for submenu state instead of matching its preview in the PTY test<br>
-  [omega](https://github.com/lcajigasm/omega/commit/01db2c2d2410894409537dba54697b7f489a655c) · 2026‑12‑22
 
 [More public commits](https://github.com/search?q=author%3Alcajigasm%20user%3Alcajigasm%20is%3Apublic%20-repo%3Alcajigasm/lcajigasm&type=commits&s=committer-date&o=desc)
 <!-- projects:end -->
